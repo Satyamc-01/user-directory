@@ -1,0 +1,107 @@
+
+.user-directory-inner {
+    max-width: 480px;
+}
+
+.search-input {
+  width:50%;
+  margin-bottom:30px;
+  padding: 10px;
+  font-size:14px;
+  line-height:1.2;
+}
+
+.user-directory-inner input { width:100%; margin:15px 0; font-size:14px; padding:12px; line-height:1.2; }
+
+
+form label {
+  display: block;
+  margin-bottom: 14px;
+  font-weight: 500;
+  color: #444;
+}
+
+/* Inputs */
+form input {
+  width: 100%;
+  padding: 10px 12px;
+  margin-top: 6px;
+  border: 1px solid #d1d1d1;
+  border-radius: 6px;
+  font-size: 15px;
+  transition: border-color 0.2s ease;
+}
+
+form input:focus {
+  outline: none;
+  border-color: #4b8df8;
+  box-shadow: 0 0 0 2px rgba(75, 141, 248, 0.2);
+}
+
+/* Error message */
+.error {
+  font-size: 13px;
+  color: #d9534f;
+  margin: -8px 0 12px;
+}
+
+/* Button Row */
+.row {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+/* Primary Button */
+.btn {
+  padding: 10px 18px;
+  border: none;
+  background: #4b8df8;
+  color: white;
+  border-radius: 6px;
+  font-size: 15px;
+  cursor: pointer;
+  text-decoration: none;
+  text-align: center;
+  transition: background 0.2s ease;
+}
+
+.btn:hover:not([disabled]) {
+  background: #3a79e6;
+}
+
+/* Disabled button */
+.btn[disabled] {
+  background: #9bbcf8;
+  cursor: not-allowed;
+}
+
+/* Secondary/Cancel Button */
+.btn.secondary {
+  background: #ddd;
+  color: #333;
+}
+
+.btn.secondary:hover {
+  background: #c7c7c7;
+}
+
+ul { display:flex; gap:22px; flex-wrap: wrap; }
+
+li {
+list-style: none;
+padding-left: 0;
+margin: 0;
+}
+li {
+padding: 0.6rem 0.8rem;
+border: 1px solid #e5e5e5;
+border-radius: 8px;
+background: #fff;
+    width: calc(33.33% - 15px);
+    cursor: pointer;
+}
+
+.user-det-view { text-decoration: none; transition: all 0.3s; color: #3a79e6; }
+.user-det-view:hover { text-decoration: underline; }

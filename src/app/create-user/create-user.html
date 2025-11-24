@@ -1,0 +1,33 @@
+<section class="create-user">
+<div class="container">
+
+ <div class="toolbar" style="margin:30px 0;">
+    <a routerLink="/" class="btn primary">Home</a>
+  </div>
+
+  <h1>Create User</h1>
+
+  <form [formGroup]="form" (ngSubmit)="onSubmit()">
+    <label>
+      Name
+      <input formControlName="name" />
+    </label>
+    <div class="error" *ngIf="form.controls['name']?.touched && form.controls['name']?.invalid">
+      Name is required.
+    </div>
+
+    <label>
+      Email
+      <input formControlName="email" />
+    </label>
+    <div class="error" *ngIf="form.controls['email']?.touched && form.controls['email']?.invalid">
+      Enter a valid email.
+    </div>
+
+    <div class="row">
+      <button class="btn" type="submit" [disabled]="form.invalid">Add</button>
+    </div>
+  </form>
+</div>
+</section>
+

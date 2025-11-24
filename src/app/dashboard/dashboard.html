@@ -1,0 +1,82 @@
+<section class="container">
+  <div class="header-row">
+    <h1>Dashboard</h1>
+
+    <button
+      mat-raised-button
+      color="primary"
+      type="button"
+      (click)="openAddUserDialog()"
+    >
+      Add User
+    </button>
+  </div>
+
+  <section class="widgets-row">
+    <div class="widgets-grid">
+      <ng-container #widgetsContainer></ng-container>
+    </div>
+  </section>
+
+  <!-- Users table -->
+  <section class="card">
+    <h2>Users & Post Counts</h2>
+
+    <table *ngIf="usersWithPosts$ | async as users" class="table">
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Email</th>
+          <th>Posts</th>
+          <th>Details</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let u of users; trackBy: trackById">
+          <td>{{ u.name }}</td>
+          <td>{{ u.email }}</td>
+          <td>{{ u.postCount }}</td>
+          <td>
+            <a [routerLink]="['/users', u.id]" (click)="selectUser(u)">View</a>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+    <p *ngIf="(usersWithPosts$ | async)?.length === 0">
+      No dashboard data available.
+    </p>
+  </section>
+
+  <hr />
+
+  <!-- Live Search-->
+  <section class="card">
+    <h2>Live User Search (API)</h2>
+
+    <p class="hint">
+      Type below to find user
+    </p>
+
+    <input
+      class="search-input"
+      type="text"
+      [ngModel]="search"
+      (ngModelChange)="onSearchChange($event)"
+      placeholder="Search by name / email / username..."
+      aria-label="Search users"
+    />
+
+    <ul class="list" *ngIf="searchResults$ | async as results">
+      <li *ngIf="!results.length">No results.</li>
+
+      <li *ngFor="let u of results; trackBy: trackById">
+        <h3>{{ u.name }}</h3>
+        <p *ngIf="u.username"><strong>Username:</strong> {{ u.username }}</p>
+        <p><strong>Email:</strong> {{ u.email }}</p>
+        <p *ngIf="u.company?.name"><strong>Company:</strong> {{ u.company?.name }}</p>
+        <a [routerLink]="['/users', u.id]" (click)="selectUser(u)">View details</a>
+      </li>
+    </ul>
+  </section>
+</section>

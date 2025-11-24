@@ -1,0 +1,5 @@
+.user-detail-outer { padding:50px 0; }
+.user-det { padding:20px;max-width:480px;box-shadow: 5px 5px 10px 2px rgba(40, 40, 40, 0.3); }
+.back-btn { margin-top:30px; background-color:black; color:#fff; padding: 8px 12px; display:block; text-decoration: none; width:fit-content;border-radius: 8px; }
+.edit-btn { padding:  8px 12px; border-radius: 8px; background-color: honeydew; color: #000; }
+button, a { cursor: pointer; }

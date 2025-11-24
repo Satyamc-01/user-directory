@@ -1,0 +1,14 @@
+<section class="container">
+  <h1>User List</h1>
+
+  <p *ngIf="loading$ | async">Loading users...</p>
+  <p class="error" *ngIf="(error$ | async) as err">{{ err }}</p>
+
+  <ul class="list" *ngIf="(users$ | async) as users">
+    <li *ngFor="let u of users; trackBy: trackById">
+      <h3>{{ u.name }}</h3>
+      <p>{{ u.email }}</p>
+      <a class="user-det-view" [routerLink]="['/users', u.id]">View details</a>
+    </li>
+  </ul>
+</section>

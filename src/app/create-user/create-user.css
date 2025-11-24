@@ -1,0 +1,52 @@
+
+
+.user-directory-inner input { width:100%; margin:15px 0; font-size:14px; padding:12px; line-height:1.2; }
+
+
+form label {
+  display: block;
+  margin-bottom: 14px;
+  font-weight: 500;
+  color: #444;
+}
+
+/* Inputs */
+form input {
+  width: 100%;
+  padding: 10px 12px;
+  margin-top: 6px;
+  border: 1px solid #d1d1d1;
+  border-radius: 6px;
+  font-size: 15px;
+  transition: border-color 0.2s ease;
+}
+
+form input:focus {
+  outline: none;
+  border-color: #4b8df8;
+  box-shadow: 0 0 0 2px rgba(75, 141, 248, 0.2);
+}
+
+
+.error {
+  color: #d00;
+  font-size: .85rem;
+}
+
+.row {
+  display: flex;
+  gap: .5rem;
+  margin-top: .5rem;
+}
+.btn {
+  padding: .5rem 1rem;
+  border-radius: 6px;
+  background: #1976d2;
+  color: white;
+  text-decoration: none;
+}
+
+.btn.secondary {
+  background: #ccc;
+  color: black;
+}
